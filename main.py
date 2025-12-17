@@ -16,7 +16,7 @@ documents = db["documents"]
 # ------------------------------
 pipeline = [
  {"$group": {"_id": "$annee", "total": {"$sum": 1}}},
- {"$sort": {"_id": 1}}
+ {"$sort": {"_id": -1}}
 ]
 resultats = list(documents.aggregate(pipeline))
 
@@ -31,6 +31,7 @@ nombres = [doc["total"] for doc in resultats]
 # ------------------------------
 plt.figure(figsize=(8,5))
 plt.bar(annees, nombres)
+plt.gca().invert_xaxis()
 plt.xlabel("Année du document")
 plt.ylabel("Nombre de documents")
 plt.title("Histogramme issu d'une agrégation MongoDB")
